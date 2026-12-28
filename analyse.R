@@ -102,4 +102,22 @@ figure(ggplot(g1, aes(b, noms[v], colour = m)) + geom_vline(xintercept = 0, colo
   labs(title = "Effet sur la mortalité infantile selon l'inférence retenue", x = "Coefficient (variables en log) et IC à 95 %", y = NULL), "coefficients.png")
 figure(ggplot(d, aes(year, mort_inf, colour = countryname)) + geom_line(linewidth = .9) + scale_colour_brewer(palette = "Dark2", name = NULL) +
   labs(title = "Mortalité infantile dans l'UEMOA, 2000-2022", x = NULL, y = "Décès pour 1 000 naissances"), "mortalite.png")
+# Tableaux détaillés
+ecrire <- function(t, nom) write.csv(t, file.path("resultats", nom), row.names = FALSE)
+v <- c("mort_inf", "depense_publique", "depenses_prive_sante", "vih", "urbanisation", "indice_immunite", vaccins)
+ecrire(data.frame(variable = v, t(sapply(d[v], function(u) c(moyenne = mean(u), ecart_type = sd(u), min = min(u), mediane = median(u), max = max(u))))), "descriptives.csv")
+ecrire(data.frame(axe = 1:4, valeur_propre = acp$eig[, 1], variance = acp$eig[, 2], cumul = acp$eig[, 3]), "acp_axes.csv")
+ecrire(data.frame(variable = vaccins, correlation_axe1 = abs(acp$var$cor[, 1]), contribution = acp$var$contrib[, 1], cos2 = acp$var$cos2[, 1]), "acp_variables.csv")
+pays <- aggregate(cbind(indice_immunite, mort_inf) ~ countryname, d, mean)
+pays$mort_2000 <- d$mort_inf[d$year == 2000][match(pays$countryname, d$countryname[d$year == 2000])]
+pays$mort_2022 <- d$mort_inf[d$year == 2022][match(pays$countryname, d$countryname[d$year == 2022])]
+ecrire(pays[order(-pays$indice_immunite), ], "pays.csv")
+ligne <- function(m, b, s, ddl) data.frame(modele = m, variable = x, coef = b, erreur_type = s, p = pv(b, s, ddl))
+se_gnb <- se(vcovHC(gnb, cluster = "group", type = "HC0") * (160 / 155) * (7 / 6))
+ecrire(rbind(ligne("MCO", coef(mco)[-1], se(vcov(mco))[-1], N - K), ligne("FE", coef(fe), se(vcov(fe)), fe$df.residual),
+  ligne("RE", coef(re)[-1], se(vcov(re))[-1], Inf), ligne("FE Driscoll-Kraay", coef(fe), se_dk, T - 1), ligne("FE cluster", coef(fe), se_cl, G - 1),
+  ligne("FE-AR(1)", coef(ar), se(vcov(ar)), ar$df.residual), ligne("FE pays et années", coef(deux), se2, G - 1), ligne("FE sans Guinée-Bissau", coef(gnb), se_gnb, 6)), "modeles.csv")
+ecrire(data.frame(variable = names(vif), vif = vif), "vif.csv")
+ecrire(data.frame(modele = c("MCO (R2 ajusté)", "FE (R2 within)", "FE pays et années (R2 within)"), r2 = c(summary(mco)$adj.r.squared, summary(fe)$r.squared[1], summary(deux)$r.squared[1])), "r2.csv")
+figure(ggplot(pays, aes(indice_immunite, reorder(countryname, indice_immunite))) + geom_col(fill = BLEU, width = .65) + labs(title = "Indice d'immunisation moyen, 2000-2022", x = "Indice (0 à 100)", y = NULL), "indice_pays.png", 7, 4)
 finir()
