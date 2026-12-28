@@ -1,0 +1,51 @@
+"indicateur","rapport","recalcule","tolerance","conforme"
+"Variance de l'axe 1 (%)",84.33,84.330172,0.01,TRUE
+"cos2 DPT",0.912,0.911831,0.001,TRUE
+"Ecart max indice recalculé / indice d'origine",0,5e-05,0.01,TRUE
+"MCO l_pub",-4.699,-4.698976,0.001,TRUE
+"MCO l_imm",-10.407,-10.407476,0.001,TRUE
+"MCO l_urb",-25.331,-25.330897,0.001,TRUE
+"MCO l_vih",8.318,8.317863,0.001,TRUE
+"MCO l_priv",-8.784,-8.784285,0.001,TRUE
+"FE l_pub",-6.362,-6.362309,0.001,TRUE
+"FE l_imm",-4.471,-4.470712,0.001,TRUE
+"FE l_urb",-79.896,-79.895536,0.001,TRUE
+"FE l_vih",10.541,10.541253,0.001,TRUE
+"FE l_priv",-8.553,-8.553316,0.001,TRUE
+"RE l_pub",-6.85,-6.849642,0.001,TRUE
+"RE l_imm",-4.147,-4.14744,0.001,TRUE
+"RE l_urb",-45.986,-45.986329,0.001,TRUE
+"RE l_vih",14.742,14.741926,0.001,TRUE
+"RE l_priv",-4.884,-4.884497,0.001,TRUE
+"Err. type Driscoll-Kraay l_pub",1.594,1.593972,0.001,TRUE
+"Err. type Driscoll-Kraay l_imm",1.302,1.302325,0.001,TRUE
+"Err. type Driscoll-Kraay l_urb",6.743,6.74289,0.001,TRUE
+"Err. type Driscoll-Kraay l_vih",2.072,2.072057,0.001,TRUE
+"Err. type Driscoll-Kraay l_priv",2.567,2.567377,0.001,TRUE
+"Err. type cluster l_pub",3.777,3.777334,0.001,TRUE
+"Err. type cluster l_imm",1.86,1.859725,0.001,TRUE
+"Err. type cluster l_urb",12.943,12.94321,0.001,TRUE
+"Err. type cluster l_vih",5.638,5.637502,0.001,TRUE
+"Err. type cluster l_priv",8.459,8.459155,0.001,TRUE
+"R2 within",0.888,0.888459,0.001,TRUE
+"F effets fixes",81.88,81.879642,0.01,TRUE
+"Breusch-Pagan",306.81,306.814993,0.01,TRUE
+"Hausman",69.08,69.078502,0.1,TRUE
+"Wald modifié",2066.86,2066.879442,1,TRUE
+"VIF moyen",1.87,1.873055,0.01,TRUE
+"Autocorrélation, F",1911.1,1911.09804,1,TRUE
+"FE-AR(1) l_pub",-0.404,-0.404393,0.002,TRUE
+"FE-AR(1) l_imm",-0.694,-0.694064,0.002,TRUE
+"FE-AR(1) l_urb",42.556,42.552472,0.05,TRUE
+"FE-AR(1) l_vih",-0.028,-0.028365,0.002,TRUE
+"FE-AR(1) l_priv",-0.161,-0.161081,0.002,TRUE
+"FE sans GNB l_pub",-2.926,-2.925792,0.001,TRUE
+"FE sans GNB l_imm",-4.577,-4.57671,0.001,TRUE
+"FE sans GNB l_urb",-70.85,-70.850007,0.001,TRUE
+"FE sans GNB l_vih",13.306,13.305679,0.001,TRUE
+"FE sans GNB l_priv",-1.104,-1.103519,0.001,TRUE
+"Médiane l_pub",-5.425,-5.424544,0.01,TRUE
+"Médiane l_imm",-9.597,-9.597369,0.01,TRUE
+"Médiane l_urb",-23.97,-23.970179,0.01,TRUE
+"Médiane l_vih",8.56,8.559987,0.01,TRUE
+"Médiane l_priv",-3.982,-3.981824,0.01,TRUE
