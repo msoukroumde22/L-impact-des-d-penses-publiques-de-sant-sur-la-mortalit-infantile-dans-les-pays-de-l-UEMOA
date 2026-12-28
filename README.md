@@ -17,6 +17,7 @@ Panel de 8 pays, 2000-2022 (Banque mondiale, WDI). Dossier de M1 au CERDI, avec 
 ```
 Rscript installer.R
 Rscript analyse.R
+Rscript graphiques.R
 ```
 
 `resultats/controles.csv` compare chaque valeur recalculée à celle du rapport.

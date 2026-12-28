@@ -54,6 +54,18 @@ Le premier axe porte 84 % de l'information et les quatre vaccins y pèsent presq
 
 ![Indice d'immunisation par pays](resultats/indice_pays.png)
 
+![Cercle des corrélations](resultats/cercle.png)
+
+Cercle des corrélations de l'ACP. Les quatre vaccins pointent dans le même sens : là où l'un est bien diffusé, les autres le sont aussi.
+
+![Plan factoriel des pays](resultats/plan.png)
+
+Les pays sur les deux premiers axes de l'ACP. En orange, la moyenne 2000-2022 ; en gris, chaque année. Plus un pays est à droite, mieux il vaccine.
+
+![Évolution de l'indice](resultats/indice.png)
+
+Indice d'immunisation par pays, de 0 à 100. Le palier du Burkina Faso vient de la source : ses taux y sont identiques de 2014 à 2022.
+
 ## 3. Choix du modèle
 
 | Test | Statistique | p | Conclusion |
