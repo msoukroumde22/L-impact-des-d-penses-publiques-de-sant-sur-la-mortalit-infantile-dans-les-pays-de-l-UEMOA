@@ -57,7 +57,7 @@ Le premier axe porte 84 % de l'information et les quatre vaccins y pèsent presq
 ## 3. Choix du modèle
 
 | Test | Statistique | p | Conclusion |
-|---|---:|---:|---:|
+|---|---|---:|---|
 | Fisher, effets fixes | F(7, 171) = 81,88 | < 0,001 | Les pays diffèrent, le panel est justifié |
 | Breusch-Pagan | 306,81 | < 0,001 | Effets aléatoires présents |
 | Hausman | 69,08 | < 0,001 | Effets fixes retenus |
